@@ -1,0 +1,20 @@
+{
+  "route": {
+    "rule_set": [
+      {
+        "tag": "ai-all",
+        "type": "remote",
+        "format": "source",
+        "url": "https://raw.githubusercontent.com/sajabahvly/mihomo-ai-rules/main/rules/sing-box/ai-all.json",
+        "download_detour": "proxy",
+        "update_interval": "1d"
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "ai-all",
+        "outbound": "AI-Services"
+      }
+    ]
+  }
+}

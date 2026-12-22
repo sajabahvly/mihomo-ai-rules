@@ -1,0 +1,25 @@
+{
+  "version": 2,
+  "rules": [
+    {
+      "domain_suffix": [
+        "cursor.com",
+        "cursor.sh",
+        "cursor-cdn.com",
+        "perplexity.ai",
+        "pplx.ai",
+        "x.ai",
+        "grok.com",
+        "mistral.ai",
+        "cohere.ai",
+        "cohere.com",
+        "groq.com",
+        "openrouter.ai",
+        "poe.com",
+        "api.githubcopilot.com",
+        "copilot-proxy.githubusercontent.com",
+        "huggingface.co"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+# Mihomo / FlClash / Stash 通用 AI 分流配置片段
+# 导入前请把下方 sajabahvly 替换为实际 GitHub 用户名，并将节点名改为你订阅里的真实节点名。
+
+proxy-groups:
+  - name: "AI-Services"
+    type: select
+    proxies:
+      - "US-Node-01"
+      - "JP-Node-01"
+      - "SG-Node-01"
+
+rule-providers:
+  ai-claude:
+    type: http
+    behavior: classical
+    format: yaml
+    url: "https://raw.githubusercontent.com/sajabahvly/mihomo-ai-rules/main/rules/claude.yaml"
+    path: ./ruleset/ai-claude.yaml
+    interval: 86400
+
+  ai-openai:
+    type: http
+    behavior: classical
+    format: yaml
+    url: "https://raw.githubusercontent.com/sajabahvly/mihomo-ai-rules/main/rules/openai.yaml"
+    path: ./ruleset/ai-openai.yaml
+    interval: 86400
+
+  ai-gemini:
+    type: http
+    behavior: classical
+    format: yaml
+    url: "https://raw.githubusercontent.com/sajabahvly/mihomo-ai-rules/main/rules/gemini.yaml"
+    path: ./ruleset/ai-gemini.yaml
+    interval: 86400
+
+  ai-dev-tools:
+    type: http
+    behavior: classical
+    format: yaml
+    url: "https://raw.githubusercontent.com/sajabahvly/mihomo-ai-rules/main/rules/dev-ai-tools.yaml"
+    path: ./ruleset/ai-dev-tools.yaml
+    interval: 86400
+
+rules:
+  - RULE-SET,ai-claude,AI-Services
+  - RULE-SET,ai-openai,AI-Services
+  - RULE-SET,ai-gemini,AI-Services
+  - RULE-SET,ai-dev-tools,AI-Services
