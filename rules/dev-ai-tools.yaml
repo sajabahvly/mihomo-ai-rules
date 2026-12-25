@@ -3,6 +3,15 @@ payload:
   - DOMAIN-SUFFIX,cursor.com
   - DOMAIN-SUFFIX,cursor.sh
   - DOMAIN-SUFFIX,cursor-cdn.com
+  - DOMAIN-SUFFIX,windsurf.com
+  - DOMAIN-SUFFIX,windsurf.ai
+  - DOMAIN-SUFFIX,codeium.com
+  - DOMAIN-SUFFIX,v0.dev
+  - DOMAIN-SUFFIX,v0.app
+  - DOMAIN-SUFFIX,bolt.new
+  - DOMAIN-SUFFIX,lovable.dev
+  - DOMAIN-SUFFIX,augmentcode.com
+  - DOMAIN-SUFFIX,manus.im
   - DOMAIN-SUFFIX,perplexity.ai
   - DOMAIN-SUFFIX,pplx.ai
   - DOMAIN-SUFFIX,x.ai

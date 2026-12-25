@@ -2,7 +2,7 @@
 
 面向 **Mihomo（Clash Meta）、Clash Verge Rev、FlClash、Stash 与 sing-box（含 SFI / SFA / Karing）** 的 AI 服务精准分流规则集与全局扩展覆写脚本。
 
-覆盖 **Claude / Claude Code、OpenAI / ChatGPT / Codex、Google Gemini / AI Studio / NotebookLM、Cursor、Perplexity、Grok、GitHub Copilot、OpenRouter** 等常用域名，解决“订阅自带规则滞后导致 AI 走错香港/直连节点、开全局模式又拖慢国内网站”的痛点。
+覆盖 **Claude / Claude Code（含 `claude.site` Artifacts）、OpenAI / ChatGPT / Codex / `chat.com`、Google Gemini / AI Studio / Jules / Labs / NotebookLM、Cursor、Windsurf、v0、Bolt、Lovable、Augment、Manus、Perplexity、Grok、GitHub Copilot、OpenRouter** 等常用域名，解决“订阅自带规则滞后导致 AI 走错香港/直连节点、开全局模式又拖慢国内网站”的痛点。
 
 ---
 
@@ -13,8 +13,8 @@
 │   ├── claude.yaml               # Mihomo 规则：Anthropic / Claude / Claude Code
 │   ├── openai.yaml               # Mihomo 规则：OpenAI / ChatGPT / Codex / Sora
 │   ├── gemini.yaml               # Mihomo 规则：Google Gemini / AI Studio / NotebookLM
-│   ├── dev-ai-tools.yaml         # Mihomo 规则：Cursor / Perplexity / Grok / Copilot / OpenRouter
-│   ├── ai-all.yaml               # 自动合并去重后的 Mihomo 多合一规则集（49 条）
+│   ├── dev-ai-tools.yaml         # Mihomo 规则：Cursor / Windsurf / v0 / Bolt / Lovable / Manus / Perplexity 等
+│   ├── ai-all.yaml               # 自动合并去重后的 Mihomo 多合一规则集（63 条）
 │   └── sing-box/
 │       ├── claude.json           # sing-box 规则集（source JSON v2）
 │       ├── openai.json
@@ -22,9 +22,10 @@
 │       ├── dev-ai-tools.json
 │       └── ai-all.json           # 自动合并去重后的 sing-box 多合一规则集
 ├── templates/
-│   ├── clash-verge-override.js   # Clash Verge Rev 全局扩展覆写脚本（自动排除香港节点）
-│   ├── mihomo-snippet.yaml       # Mihomo / FlClash / Stash 通用 rule-providers 片段
-│   └── sing-box-snippet.json     # sing-box 1.10+ 远程 rule_set 引入片段
+│   ├── clash-verge-override.js        # Clash Verge Rev 全局扩展覆写脚本（单一 AI-Services 组）
+│   ├── clash-verge-split-override.js  # Clash Verge Rev 按厂商独立分流脚本（Claude / OpenAI / Gemini 各自选节点）
+│   ├── mihomo-snippet.yaml            # Mihomo / FlClash / Stash 通用 rule-providers 片段
+│   └── sing-box-snippet.json          # sing-box 1.10+ 远程 rule_set 引入片段
 └── scripts/
     └── build-and-validate.mjs    # 校验语法、查重并一键同步生成 ai-all.yaml 与 sing-box/*.json
 ```
@@ -37,7 +38,7 @@
 
 适合不想每次更新订阅都手动改配置的用户，4 步搞定：
 
-1. 打开 `templates/clash-verge-override.js` 复制全部代码；
+1. 打开 `templates/clash-verge-override.js` 复制全部代码（如果你想给 Claude、OpenAI、Gemini 各自指定不同出口节点，改用 `templates/clash-verge-split-override.js`）；
 2. 打开 **Clash Verge Rev → 左侧「订阅（Profiles）」→ 右上角或全局配置里的「全局扩展脚本（Global Extend Script）」**，右键编辑并粘贴保存；
 3. 切回你的订阅配置刷新生效；
 4. 在 **代理（Proxies）** 页面顶部会出现新的 **`AI-Services`** 策略组（已自动筛掉香港、中国大陆及到期/剩余流量提示行），从中**手动固定 1 个干净的美/日/新节点**即可。
